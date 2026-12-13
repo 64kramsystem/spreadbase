@@ -29,7 +29,7 @@ module SpreadBase # :nodoc:
       @options       = options.clone
 
       if @document_path && File.exist?(document_path)
-        document_archive = IO.read(document_path)
+        document_archive = IO.binread(document_path)
         decoded_document = Codecs::OpenDocument12.new.decode_archive(document_archive, **options)
 
         @column_width_styles = decoded_document.column_width_styles
