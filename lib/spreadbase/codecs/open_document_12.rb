@@ -37,7 +37,7 @@ module SpreadBase # :nodoc:
         document_buffer = encode_to_content_xml(el_document, **options)
         zip_buffer      = ''
 
-        Zip::File.open_buffer(zip_buffer) do | zip_file |
+        Zip::File.open_buffer(zip_buffer, create: true) do | zip_file |
           zip_file.get_output_stream('META-INF/manifest.xml') { |f| f << MANIFEST_XML }
           zip_file.get_output_stream('content.xml') { |f| f << document_buffer }
         end
